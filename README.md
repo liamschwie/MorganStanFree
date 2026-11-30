@@ -1,6 +1,17 @@
-# MorganStanFree
+<p align="center">
+  <img src="icon.png" width="128" alt="MorganStanFree icon">
+</p>
 
-A jailbreak tweak to bypass the "App Update Required" screen in the Morgan Stanley Mobile app.
+<h1 align="center">MorganStanFree</h1>
+
+<p align="center">A jailbreak tweak to bypass the "App Update Required" screen in the Morgan Stanley Mobile app.</p>
+
+<p align="center">
+  <a href="https://github.com/liamschwie/MorganStanFree/releases"><img src="https://img.shields.io/github/v/release/liamschwie/MorganStanFree?include_prereleases&label=release&color=7c3aed" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/iOS-15.6%2B-7c3aed" alt="iOS 15.6+">
+  <img src="https://img.shields.io/badge/jailbreak-rootful%20%7C%20rootless%20%7C%20roothide-7c3aed" alt="Rootful, rootless and RootHide">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-7c3aed" alt="GPLv3"></a>
+</p>
 
 ## How It Works
 
@@ -18,24 +29,31 @@ Other app versions have not been tested. The tweak does not bypass the separate 
 
 ### From a .deb (Releases)
 
-1. Download the latest `.deb` from [Releases](../../releases)
-2. On RootHide / Relaxin, convert the rootless package with RootHide Patcher before installing
-3. Transfer to your device and install with Filza or your package manager
-4. Fully close and reopen Morgan Stanley Mobile
+1. Download the package for your jailbreak from [Releases](https://github.com/liamschwie/MorganStanFree/releases):
 
-**Tweak injection must be enabled for Morgan Stanley.** Remove the app from Umbra / RootHide's blacklist; blacklisting prevents this tweak from loading. Remove the old MSUpgradeBypass test package before installing MorganStanFree.
+   | Jailbreak | Package ends in |
+   | --- | --- |
+   | Rootless (Dopamine, palera1n) | `_iphoneos-arm64.deb` |
+   | RootHide (Dopamine RootHide, Relaxin) | `_iphoneos-arm64e.deb` |
+   | Rootful (unc0ver, checkra1n, palera1n rootful) | `_iphoneos-arm.deb` |
+
+2. Install it with Sileo, Zebra, or Filza.
+3. Fully close and reopen Morgan Stanley Mobile.
+
+**Tweak injection must be enabled for Morgan Stanley.** Remove the app from your jailbreak's blacklist; blacklisting prevents this tweak from loading. Remove the old MSUpgradeBypass test package before installing MorganStanFree.
 
 ### Building from source
 
-Requires [Theos](https://theos.dev/docs/installation).
+Requires [Theos](https://theos.dev/docs/installation). RootHide packages also need [RootHide Theos](https://github.com/roothide/theos).
 
 ```bash
 git clone https://github.com/liamschwie/MorganStanFree.git
 cd MorganStanFree
-make package
+make package FINALPACKAGE=1    # rootless package in packages/
+./scripts/build-release.sh     # rootful, rootless and RootHide packages in packages/
 ```
 
-The `.deb` will be in the `packages/` directory. The default build targets **rootless** jailbreaks. To build a native RootHide package, use [RootHide's Theos fork](https://github.com/roothide/Developer) and run `make clean package THEOS_PACKAGE_SCHEME=roothide`.
+The JavaScript behavior tests require Node.js: `node --test tests/version-override.test.cjs`.
 
 ## Technical Details
 
@@ -47,12 +65,13 @@ There are no settings, timers, polling, runtime logs, or network-response hooks.
 
 ## Requirements
 
-- Jailbroken iOS 15.6 or later with a working tweak loader
-- A compatible version of Morgan Stanley Mobile installed
+- Jailbroken iOS 15.6 or later (rootful, rootless, or RootHide)
+- A tweak injection platform such as ElleKit, Substitute, or Substrate
+- A compatible version of Morgan Stanley Mobile
 - Tweak injection enabled for `com.morganstanley.prod.ms-mobile`
-
-The JavaScript behavior tests require Node.js: `node --test tests/version-override.test.cjs`.
 
 ## License
 
 This project is made available under the [GNU GPLv3](LICENSE).
+
+<sub>Made by [liamschwie](https://github.com/liamschwie) · [More tweaks](https://github.com/search?q=user%3Aliamschwie+topic%3Ajailbreak-tweak&type=repositories)</sub>

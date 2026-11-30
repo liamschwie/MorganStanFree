@@ -1,9 +1,13 @@
-Package: com.liam.morganstanfree
+Package: com.liamschwie.morganstanfree
 Name: MorganStanFree
-Version: 1.0.0
-Architecture: iphoneos-arm64
-Description: Bypass the forced upgrade screen in the Morgan Stanley Mobile app.
-Maintainer: Liam
-Author: Liam
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Bypasses the forced upgrade screen in the Morgan Stanley Mobile app.
+Maintainer: liamschwie
+Author: liamschwie
 Section: Tweaks
-Depends: mobilesubstrate, firmware (>= 15.6)
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.6)
+Conflicts: com.liam.morganstanfree
+Replaces: com.liam.morganstanfree
+Icon: https://raw.githubusercontent.com/liamschwie/MorganStanFree/main/icon.png
+Homepage: https://github.com/liamschwie/MorganStanFree
